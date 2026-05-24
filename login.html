@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope Health - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.90/build/spline-viewer.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        clash: ['Clash Display', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        'digital-blue': {
+                            50: '#e5f0ff',
+                            100: '#cce0ff',
+                            200: '#99c2ff',
+                            300: '#66a3ff',
+                            400: '#3385ff',
+                            500: '#0066ff',
+                            600: '#0052cc',
+                            700: '#003d99',
+                            800: '#002966',
+                            900: '#001433',
+                            950: '#000e24'
+                        },
+                        'brand-cyan': '#7CD8FF'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+        .font-clash { font-family: 'Clash Display', sans-serif; }
+    </style>
+</head>
+<body class="bg-white min-h-screen flex text-gray-800">
+    
+    <!-- Left Side: 3D Animation -->
+    <div class="hidden md:flex md:w-[45%] lg:w-1/2 bg-[#7CD8FF] relative rounded-r-[40px] shadow-[10px_0_30px_rgba(124,216,255,0.2)] overflow-hidden items-center justify-center">
+        <spline-viewer url="https://prod.spline.design/ak6Xu464gCHKWA9V/scene.splinecode" class="w-full h-full"></spline-viewer>
+    </div>
+
+    <!-- Right Side: Login Form -->
+    <div class="w-full md:w-[55%] lg:w-1/2 flex flex-col items-center justify-center px-8 sm:px-16 lg:px-32 py-12 relative">
+        <a href="Home.html" class="absolute top-8 right-8 text-gray-400 hover:text-[#0052cc] transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </a>
+        <div class="w-full max-w-md">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h1 class="font-clash font-bold text-5xl text-[#002966] mb-2">Login</h1>
+                <p class="text-gray-500 font-outfit text-lg">Welcome back to Hope Health</p>
+                <div class="flex justify-center mt-6">
+                    <img src="med/log icon.svg" alt="Icon" class="h-12 object-contain">
+                </div>
+            </div>
+
+            <!-- Social Login -->
+            <button class="w-full flex items-center justify-center gap-3 border border-gray-300 rounded-full py-3 px-4 hover:bg-gray-50 transition mb-6 shadow-sm">
+                <svg viewBox="0 0 24 24" class="h-5 w-5"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                <span class="font-outfit font-medium text-gray-600">Continue with Google</span>
+            </button>
+
+            <!-- Divider -->
+            <div class="relative flex items-center mb-6">
+                <div class="flex-grow border-t border-gray-200"></div>
+                <span class="flex-shrink-0 mx-4 text-gray-400 text-sm font-outfit uppercase tracking-wider">OR</span>
+                <div class="flex-grow border-t border-gray-200"></div>
+            </div>
+
+            <!-- Form -->
+            <form id="loginForm" action="#" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1 ml-4 font-outfit">Email</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <img src="med/log email icon.svg" class="w-5 h-5 opacity-50">
+                        </div>
+                        <input type="email" id="emailInput" placeholder="khawlolabou@gmail.com" class="block w-full pl-11 pr-4 py-3 border border-gray-300 rounded-full bg-[#fcfdfd] text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#66a3ff] focus:border-transparent focus:placeholder-transparent transition-all duration-300" required>
+                    </div>
+                    <p id="emailError" class="hidden text-[#ff6b6b] text-sm mt-1.5 ml-4 font-outfit">Incorrect email address</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1 ml-4 font-outfit">Password</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <img src="med/log pass icon.svg" class="w-4 h-5 opacity-50">
+                        </div>
+                        <input type="password" id="passwordInput" placeholder="***********" class="block w-full pl-11 pr-12 py-3 border border-gray-300 rounded-full bg-[#fcfdfd] text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#66a3ff] focus:border-transparent focus:placeholder-transparent transition-all duration-300 text-lg tracking-widest" required>
+                        <button type="button" id="togglePasswordBtn" class="absolute inset-y-0 right-0 pr-4 flex items-center cursor-pointer text-gray-400 hover:text-[#0052cc] transition">
+                            <svg id="eyeIconOff" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20.3999 19.5L5.3999 4.5M10.1999 10.4416C9.82648 10.8533 9.5999 11.394 9.5999 11.9863C9.5999 13.2761 10.6744 14.3217 11.9999 14.3217C12.611 14.3217 13.1688 14.0994 13.5926 13.7334M20.4387 14.3217C21.2649 13.0848 21.5999 12.0761 21.5999 12.0761C21.5999 12.0761 19.4153 5.1 11.9999 5.1C11.5836 5.1 11.1838 5.12199 10.7999 5.16349M17.3999 17.3494C16.0225 18.2281 14.2492 18.8495 11.9999 18.8127C4.67683 18.693 2.3999 12.0761 2.3999 12.0761C2.3999 12.0761 3.45776 8.69808 6.5999 6.64332" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <svg id="eyeIconOn" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="passwordError" class="hidden text-[#ff6b6b] text-sm mt-1.5 ml-4 font-outfit">Incorrect password</p>
+                    <div class="mt-2 text-right">
+                        <a href="#" class="text-sm text-[#3385ff] font-outfit hover:underline">Forgot Password?</a>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-[#66a3ff] hover:bg-[#3385ff] text-white font-clash font-semibold text-xl rounded-full py-3.5 mt-4 shadow-[0_8px_20px_rgba(102,163,255,0.3)] hover:shadow-[0_15px_30px_rgba(102,163,255,0.5)] hover:-translate-y-1 hover:scale-105 active:scale-95 transition-all duration-300">
+                    login
+                </button>
+            </form>
+
+            <p class="text-center text-gray-600 font-outfit text-sm mt-8">
+                Are You New Member? <a href="signup.html" class="text-[#0052cc] font-semibold hover:underline">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('emailInput');
+            const passwordInput = document.getElementById('passwordInput');
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+            
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            
+            // Reset errors
+            emailError.classList.add('hidden');
+            passwordError.classList.add('hidden');
+            emailInput.classList.remove('border-[#ff6b6b]', 'focus:ring-[#ff6b6b]');
+            passwordInput.classList.remove('border-[#ff6b6b]', 'focus:ring-[#ff6b6b]');
+            
+            let hasError = false;
+
+            // Mock Validation
+            const validUsers = {
+                'khawlolabou@gmail.com': 'lolatisislola',
+                'drabdelrahman@gmail.com': 'abdelrahman'
+            };
+
+            if (!validUsers.hasOwnProperty(email)) {
+                emailError.classList.remove('hidden');
+                emailInput.classList.add('border-[#ff6b6b]', 'focus:ring-[#ff6b6b]');
+                hasError = true;
+            } else if (validUsers[email] !== password) {
+                passwordError.classList.remove('hidden');
+                passwordInput.classList.add('border-[#ff6b6b]', 'focus:ring-[#ff6b6b]');
+                hasError = true;
+            }
+
+            if (!hasError) {
+                if (email === 'khawlolabou@gmail.com') {
+                    window.location.href = 'onboarding.html';
+                } else if (email === 'drabdelrahman@gmail.com') {
+                    window.location.href = 'doctor.html';
+                }
+            }
+        });
+
+        // Password visibility toggle
+        const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+        const passwordInputElem = document.getElementById('passwordInput');
+        const eyeIconOff = document.getElementById('eyeIconOff');
+        const eyeIconOn = document.getElementById('eyeIconOn');
+
+        togglePasswordBtn.addEventListener('click', () => {
+            if (passwordInputElem.type === 'password') {
+                passwordInputElem.type = 'text';
+                eyeIconOff.classList.add('hidden');
+                eyeIconOn.classList.remove('hidden');
+                togglePasswordBtn.classList.remove('text-gray-400');
+                togglePasswordBtn.classList.add('text-[#0052cc]');
+            } else {
+                passwordInputElem.type = 'password';
+                eyeIconOff.classList.remove('hidden');
+                eyeIconOn.classList.add('hidden');
+                togglePasswordBtn.classList.add('text-gray-400');
+                togglePasswordBtn.classList.remove('text-[#0052cc]');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope Health - Onboarding</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        clash: ['Clash Display', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .modal-overlay { animation: fadeIn .25s ease; }
+        .modal-box { animation: slideUp .3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .modal-body::-webkit-scrollbar { width: 6px; }
+        .modal-body::-webkit-scrollbar-track { background: transparent; }
+        .modal-body::-webkit-scrollbar-thumb { background: #c5dffb; border-radius: 999px; }
+    </style>
+</head>
+<body class="bg-white min-h-screen relative flex flex-col overflow-x-hidden font-outfit">
+
+    <!-- Content Wrapper -->
+    <div class="flex-grow flex flex-col justify-center max-w-xl mx-auto px-6 pt-12 pb-32 z-10 w-full mt-10 md:mt-0">
+        
+        <!-- Icon -->
+        <div class="mb-6">
+            <img src="med/mascot.png" alt="Hope Health Mascot" class="w-32 h-32 md:w-40 md:h-40 object-contain drop-shadow-md">
+        </div>
+
+        <!-- Text -->
+        <h1 class="text-3xl md:text-4xl font-semibold text-[#0a1628] mb-3 font-clash tracking-tight">
+            <span class="text-[#3385ff]">Hello</span>, so glad you're here!
+        </h1>
+        <h2 class="text-[26px] md:text-3xl font-medium text-[#0a1628] mb-8 font-clash tracking-tight">
+            I'm here to chat about your symptoms.
+        </h2>
+
+        <!-- Divider -->
+        <hr class="border-t-[1.5px] border-[#7BD8FF]/60 mb-8 w-full">
+
+        <!-- Checkboxes -->
+        <div class="space-y-8 mb-12">
+            <label class="flex items-start gap-4 cursor-pointer group">
+                <input type="checkbox" class="w-6 h-6 mt-0.5 border-2 border-gray-400 rounded-md text-[#3385ff] focus:ring-[#3385ff] cursor-pointer shrink-0 transition-colors">
+                <span class="text-[17px] md:text-lg text-[#0a1628] leading-tight font-medium">
+                    I agree to participate in this Usability Study and accept its <a href="javascript:void(0)" onclick="event.preventDefault();event.stopPropagation();openModal('termsModal')" class="text-[#3385ff] underline hover:text-[#0052cc] transition-colors">Terms</a>.
+                </span>
+            </label>
+            
+            <label class="flex items-start gap-4 cursor-pointer group">
+                <input type="checkbox" class="w-6 h-6 mt-0.5 border-2 border-gray-400 rounded-md text-[#3385ff] focus:ring-[#3385ff] cursor-pointer shrink-0 transition-colors">
+                <span class="text-[17px] md:text-lg text-[#0a1628] leading-tight font-medium">
+                    I agree for my health information to be used as a part of the Usability Study. More information in <a href="javascript:void(0)" onclick="event.preventDefault();event.stopPropagation();openModal('privacyModal')" class="text-[#3385ff] underline hover:text-[#0052cc] transition-colors">Privacy Policy</a>.
+                </span>
+            </label>
+        </div>
+
+        <!-- Button -->
+        <a href="chat.html" class="block w-full text-center bg-[#5b9bff] hover:bg-[#3385ff] border-[1.5px] border-[#3385ff]/30 text-white font-clash font-semibold text-2xl md:text-3xl rounded-full py-4 shadow-[0_8px_20px_rgba(91,155,255,0.3)] hover:shadow-[0_15px_30px_rgba(91,155,255,0.4)] hover:-translate-y-1 active:scale-[0.98] transition-all duration-300">
+            Start Chat
+        </a>
+
+    </div>
+
+    <!-- Bottom Gradient Background -->
+    <div class="fixed bottom-0 left-0 w-full h-48 bg-gradient-to-t from-[#7BD8FF]/50 via-[#7BD8FF]/20 to-transparent pointer-events-none z-0"></div>
+
+    <!-- ==================== TERMS MODAL ==================== -->
+    <div id="termsModal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-sm z-50 flex items-center justify-center p-4 modal-overlay">
+        <div class="bg-white rounded-[24px] shadow-2xl w-full max-w-[640px] max-h-[85vh] flex flex-col overflow-hidden modal-box border border-[#7BD8FF]/30">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-8 py-5 border-b border-gray-100 shrink-0">
+                <div class="flex items-center gap-3">
+                    <svg class="w-7 h-7 text-[#3385ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <h2 class="text-[22px] font-bold text-[#002966] font-clash">Terms of Use</h2>
+                </div>
+                <button onclick="closeModal('termsModal')" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 transition text-gray-500 hover:text-gray-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <!-- Body -->
+            <div class="px-8 py-6 overflow-y-auto modal-body text-[15px] text-gray-700 leading-relaxed font-outfit space-y-5">
+                <p class="text-gray-500 text-sm">Last updated: May 2026</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">1. Acceptance of Terms</h3>
+                <p>By accessing and using the HopeHealth platform, you acknowledge that you have read, understood, and agree to be bound by these Terms of Use. If you do not agree, please do not use our services.</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">2. About HopeHealth</h3>
+                <p>HopeHealth is an AI-powered medical chatbot designed to assist users in understanding their symptoms and providing preliminary health guidance. This platform is part of a usability study conducted for academic and research purposes.</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">3. Not a Substitute for Medical Advice</h3>
+                <p><strong>HopeHealth does not provide medical diagnoses, prescriptions, or treatment plans.</strong> The information provided by the chatbot is for informational purposes only and should not be considered as a replacement for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider for any medical concerns.</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">4. Usability Study Participation</h3>
+                <p>By using this platform, you agree to participate in the HopeHealth usability study. Your interactions with the chatbot may be recorded and analyzed to improve the system. All data will be anonymized and used solely for research and development purposes.</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">5. User Responsibilities</h3>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>You must provide accurate and truthful information during your interactions.</li>
+                    <li>You must be at least 18 years old or have parental/guardian consent to use this platform.</li>
+                    <li>You agree not to misuse the platform for any illegal or harmful activities.</li>
+                    <li>You understand that the AI may occasionally provide inaccurate or incomplete information.</li>
+                </ul>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">6. Intellectual Property</h3>
+                <p>All content, design, logos, and technology within the HopeHealth platform are the intellectual property of the HopeHealth team and are protected under applicable copyright and trademark laws. Unauthorized use or reproduction is strictly prohibited.</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">7. Limitation of Liability</h3>
+                <p>HopeHealth, its developers, and associated researchers shall not be held liable for any direct, indirect, incidental, or consequential damages arising from the use of this platform. This includes, but is not limited to, any health decisions made based on the chatbot's responses.</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">8. Right to Withdraw</h3>
+                <p>You may withdraw from the usability study at any time without penalty. Upon withdrawal, your data will be deleted from our systems within 30 days, unless anonymization has already been applied.</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">9. Modifications to Terms</h3>
+                <p>We reserve the right to update these Terms at any time. Continued use of the platform after changes constitutes acceptance of the revised Terms.</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">10. Contact</h3>
+                <p>If you have any questions about these Terms, please contact us at <a href="mailto:support@hopehealth.com" class="text-[#3385ff] underline">support@hopehealth.com</a>.</p>
+            </div>
+            <!-- Footer -->
+            <div class="px-8 py-4 border-t border-gray-100 shrink-0">
+                <button onclick="closeModal('termsModal')" class="w-full bg-[#5b9bff] hover:bg-[#3385ff] text-white font-semibold py-3 rounded-full transition-all font-outfit text-[16px]">I Understand</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PRIVACY POLICY MODAL ==================== -->
+    <div id="privacyModal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-sm z-50 flex items-center justify-center p-4 modal-overlay">
+        <div class="bg-white rounded-[24px] shadow-2xl w-full max-w-[640px] max-h-[85vh] flex flex-col overflow-hidden modal-box border border-[#7BD8FF]/30">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-8 py-5 border-b border-gray-100 shrink-0">
+                <div class="flex items-center gap-3">
+                    <svg class="w-7 h-7 text-[#3385ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    <h2 class="text-[22px] font-bold text-[#002966] font-clash">Privacy Policy</h2>
+                </div>
+                <button onclick="closeModal('privacyModal')" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 transition text-gray-500 hover:text-gray-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <!-- Body -->
+            <div class="px-8 py-6 overflow-y-auto modal-body text-[15px] text-gray-700 leading-relaxed font-outfit space-y-5">
+                <p class="text-gray-500 text-sm">Last updated: May 2026</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">1. Introduction</h3>
+                <p>At HopeHealth, we are committed to protecting your privacy and ensuring the security of your personal and health information. This Privacy Policy explains how we collect, use, store, and protect your data when you use our AI-powered medical chatbot platform as part of our usability study.</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">2. Information We Collect</h3>
+                <p>We may collect the following types of information:</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Personal Information:</strong> Name, email address, phone number, age, gender, and other details you provide during registration.</li>
+                    <li><strong>Health Information:</strong> Symptoms, medical history, height, weight, blood type, and other health-related data you share during chat interactions.</li>
+                    <li><strong>Usage Data:</strong> Chat logs, interaction patterns, timestamps, device information, and browser type for research and improvement purposes.</li>
+                    <li><strong>Account Data:</strong> Login credentials (stored securely) and session information.</li>
+                </ul>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">3. How We Use Your Information</h3>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>To provide AI-powered symptom analysis and health guidance.</li>
+                    <li>To conduct and improve the usability study and research outcomes.</li>
+                    <li>To enhance the chatbot's accuracy, functionality, and user experience.</li>
+                    <li>To communicate with you regarding updates, study progress, or technical issues.</li>
+                    <li>To generate anonymized statistical reports for academic purposes.</li>
+                </ul>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">4. Data Storage & Security</h3>
+                <p>Your data is stored securely using industry-standard encryption protocols. We implement the following security measures:</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>End-to-end encryption for all chat communications.</li>
+                    <li>Secure servers with restricted access and regular security audits.</li>
+                    <li>Password hashing and secure authentication mechanisms.</li>
+                    <li>Regular data backups with encryption at rest.</li>
+                </ul>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">5. Data Sharing</h3>
+                <p>We do <strong>not</strong> sell, rent, or share your personal or health information with third parties for commercial purposes. Data may only be shared:</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>With authorized research team members for study analysis (anonymized).</li>
+                    <li>When required by law or legal proceedings.</li>
+                    <li>With your explicit consent for any other purpose.</li>
+                </ul>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">6. Data Anonymization</h3>
+                <p>All data used for research analysis will be anonymized. This means your personal identifiers will be removed, and your data will not be traceable back to you individually in any published research or reports.</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">7. Your Rights</h3>
+                <p>You have the right to:</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Access:</strong> Request a copy of the personal data we hold about you.</li>
+                    <li><strong>Correction:</strong> Request corrections to any inaccurate information.</li>
+                    <li><strong>Deletion:</strong> Request the deletion of your data from our systems.</li>
+                    <li><strong>Withdrawal:</strong> Withdraw from the study and revoke consent at any time.</li>
+                    <li><strong>Portability:</strong> Request your data in a structured, machine-readable format.</li>
+                </ul>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">8. Data Retention</h3>
+                <p>Your personal data will be retained for the duration of the usability study. After the study concludes, identifiable data will be deleted within 60 days. Anonymized data may be retained indefinitely for ongoing research purposes.</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">9. Cookies</h3>
+                <p>Our platform may use essential cookies to maintain your session and improve your experience. We do not use tracking or advertising cookies.</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">10. Children's Privacy</h3>
+                <p>HopeHealth is not intended for users under the age of 18 without parental or guardian consent. We do not knowingly collect data from minors without appropriate authorization.</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">11. Changes to This Policy</h3>
+                <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated revision date. Continued use of the platform constitutes acceptance of the revised policy.</p>
+
+                <h3 class="font-bold text-[#002966] text-[17px]">12. Contact Us</h3>
+                <p>If you have questions, concerns, or requests regarding your privacy, please contact us at <a href="mailto:privacy@hopehealth.com" class="text-[#3385ff] underline">privacy@hopehealth.com</a>.</p>
+            </div>
+            <!-- Footer -->
+            <div class="px-8 py-4 border-t border-gray-100 shrink-0">
+                <button onclick="closeModal('privacyModal')" class="w-full bg-[#5b9bff] hover:bg-[#3385ff] text-white font-semibold py-3 rounded-full transition-all font-outfit text-[16px]">I Understand</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        // Close modal on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) closeModal(overlay.id);
+            });
+        });
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay').forEach(m => {
+                    if (!m.classList.contains('hidden')) closeModal(m.id);
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
